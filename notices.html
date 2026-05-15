@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notice Board | Shree Sagarmatha School</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&family=Satoshi:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="./styles/output.css">
+    <link rel="stylesheet" href="./styles/animations.css">
+</head>
+<body class="bg-slate-50 text-slate-900 font-body antialiased overflow-x-hidden selection:bg-primary selection:text-white min-h-screen flex flex-col">
+    <nav class="glass-navbar py-4 px-6 md:px-12 flex justify-between items-center transition-all duration-300" id="navbar">
+        <div class="flex items-center gap-3 z-50">
+            <img id="nav-logo" src="./assets/logo.png" alt="Shree Sagarmatha School Logo" class="w-10 h-10 object-contain cursor-help">
+            <span class="font-heading font-bold text-xl tracking-tight hidden sm:block">Shree Sagarmatha School</span>
+        </div>
+        <div class="hidden lg:flex items-center gap-8 font-medium text-sm text-slate-600">
+            <a href="index.html" class="hover:text-primary transition-colors">Home</a>
+            <a href="about.html" class="hover:text-primary transition-colors">About</a>
+            <a href="academics.html" class="hover:text-primary transition-colors">Academics</a>
+            <a href="admissions.html" class="hover:text-primary transition-colors">Admissions</a>
+            <a href="infrastructure.html" class="hover:text-primary transition-colors">School</a>
+            <a href="gallery.html" class="hover:text-primary transition-colors">Gallery</a>
+        </div>
+        <div class="hidden lg:flex items-center gap-4">
+            <a href="calendar.html" class="text-sm font-medium hover:text-primary transition-colors">Calendar</a>
+            <a href="notices.html" class="btn-primary text-sm py-2 px-5">Notices</a>
+        </div>
+        <button type="button" class="lg:hidden text-2xl z-50 p-2" id="mobile-menu-btn" aria-label="Toggle Menu"><i class="ri-menu-line"></i></button>
+    </nav>
+    <main class="pt-32 pb-24 flex-grow">
+        <div class="container mx-auto px-6">
+            <header class="text-center mb-20 reveal-up">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-bold uppercase tracking-widest mb-4">
+                    <i class="ri-notification-3-line"></i> Official Announcements
+                </div>
+                <h1 class="text-5xl md:text-6xl font-bold mb-6">Notice Board</h1>
+                <p class="text-xl text-slate-600 max-w-2xl mx-auto">Stay informed with the latest updates, academic changes, and school-wide announcements.</p>
+            </header>
+            <div class="max-w-4xl mx-auto space-y-6" id="dynamic-notices-container">
+                <!-- Dynamic Notices will be injected here -->
+                <div class="flex flex-col items-center justify-center py-20 text-slate-300">
+                    <i class="ri-notification-off-line text-6xl mb-4"></i>
+                    <p class="italic text-lg">No official notices currently posted.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="bg-slate-950 text-slate-300 pt-10 pb-10 border-t border-slate-800 text-center">
+        <p class="text-sm mb-2">&copy; 2026 Shree Sagarmatha School. All rights reserved.</p>
+        <p class="text-xs text-slate-500">Developed by <a href="https://www.consicalabs.com/" target="_blank" rel="noopener noreferrer" class="text-primary hover:text-blue-400 font-medium transition-colors">Consica Labs</a></p>
+    </footer>
+    <div id="logo-overlay" class="fixed inset-0 z-[100] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-700 ease-in-out">
+        <div class="absolute inset-0 bg-slate-950/20 backdrop-blur-2xl"></div>
+        <img id="logo-overlay-img" src="./assets/logo.png" alt="Shree Sagarmatha Logo Large" class="relative z-10 w-64 md:w-96 h-auto drop-shadow-2xl transition-all duration-700 ease-out scale-50 opacity-0">
+    </div>
+    <script src="./scripts/app.js"></script>
+    <script src="./scripts/animations.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('dynamic-notices-container');
+            const notices = JSON.parse(localStorage.getItem('schoolNotices') || '[]');
+            
+            if (notices.length > 0) {
+                let html = '';
+                notices.forEach(notice => {
+                    const isAdmission = (notice.category === 'Admission');
+                    html += `
+                        <div class="glass-panel p-8 border-l-4 border-l-primary bg-white animate-fade-in-up">
+                            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                                <span class="px-3 py-1 bg-primary/10 text-primary text-xs font-bold rounded-full uppercase tracking-wider">${notice.category || 'Update'}</span>
+                                <span class="text-slate-400 text-sm font-medium"><i class="ri-calendar-line mr-1"></i> ${notice.date}</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-slate-900 mb-4">${notice.title}</h3>
+                            <p class="text-slate-600 ${isAdmission ? 'mb-6' : 'mb-0'} leading-relaxed">${notice.content}</p>
+                            ${isAdmission ? `
+                                <div class="pt-4 border-t border-slate-100">
+                                    <a href="admissions.html" class="inline-flex items-center gap-2 text-primary font-bold hover:gap-3 transition-all">
+                                        Apply Now <i class="ri-arrow-right-line"></i>
+                                    </a>
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                });
+                container.innerHTML = html;
+            }
+        });
+    </script>
+</body>
+</html>

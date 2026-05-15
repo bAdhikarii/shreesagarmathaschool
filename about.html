@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Shree Sagarmatha School</title>
+    <meta name="description"
+        content="Learn about our history, mission, vision, and the core values that drive excellence at Shree Sagarmatha School.">
+    <!-- Fonts &amp; Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Poppins:wght@500;600;700&amp;family=Satoshi:wght@500;700&amp;display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    <!-- Styles -->
+    <link rel="stylesheet" href="./styles/output.css">
+    <link rel="stylesheet" href="./styles/animations.css">
+</head>
+
+<body
+    class="bg-slate-50 text-slate-900 font-body antialiased overflow-x-hidden selection:bg-primary selection:text-white">
+    <!-- Reusable Navbar (Would ideally be injected via template/JS in a real app) -->
+    <nav class="glass-navbar py-4 px-6 md:px-12 flex justify-between items-center transition-all duration-300"
+        id="navbar">
+        <div class="flex items-center gap-3 z-50">
+            <img src="./assets/logo.png?v=1.1" alt="Shree Sagarmatha School Logo" class="w-10 h-10 object-contain">
+            <span class="font-heading font-bold text-xl tracking-tight hidden sm:block">Shree Sagarmatha School</span>
+        </div>
+        <div class="hidden lg:flex items-center gap-8 font-medium text-sm text-slate-600">
+            <a href="index.html" class="hover:text-primary transition-colors">Home</a>
+            <a href="about.html" class="text-primary font-semibold hover:text-primary transition-colors">About</a>
+            <a href="academics.html" class="hover:text-primary transition-colors">Academics</a>
+            <a href="admissions.html" class="hover:text-primary transition-colors">Admissions</a>
+            <a href="community.html" class="hover:text-primary transition-colors">Community</a>
+            <a href="gallery.html" class="hover:text-primary transition-colors">Gallery</a>
+        </div>
+        <div class="hidden lg:flex items-center gap-4">
+            <a href="admissions.html" class="btn-primary text-sm py-2 px-5">Apply Now</a>
+        </div>
+        <button type="button" class="lg:hidden text-2xl z-50 p-2" id="mobile-menu-btn" aria-label="Toggle Menu"><i
+                class="ri-menu-line"></i></button>
+    </nav>
+    <!-- Mobile Menu -->
+    <div class="fixed inset-0 bg-white/95 backdrop-blur-xl z-40 transform translate-x-full transition-transform duration-500 ease-in-out lg:hidden flex flex-col justify-center items-center"
+        id="mobile-menu">
+        <div class="flex flex-col items-center gap-6 text-2xl font-heading font-semibold text-slate-800">
+            <a href="index.html" class="hover:text-primary transition-colors mobile-link">Home</a>
+            <a href="about.html" class="text-primary mobile-link">About</a>
+            <a href="academics.html" class="hover:text-primary transition-colors mobile-link">Academics</a>
+            <a href="admissions.html" class="hover:text-primary transition-colors mobile-link">Admissions</a>
+            <a href="community.html" class="hover:text-primary transition-colors mobile-link">Community</a>
+            <a href="gallery.html" class="hover:text-primary transition-colors mobile-link">Gallery</a>
+        </div>
+    </div>
+    <main>
+        <!-- Page Header -->
+        <header class="pt-32 pb-20 bg-slate-900 text-white relative overflow-hidden">
+            <div class="absolute inset-0 z-0 opacity-30 mix-blend-overlay">
+                <img src="./assets/images/about_school_history_1778683100372.png" alt="School History"
+                    class="w-full h-full object-cover blur-sm">
+            </div>
+            <div class="container mx-auto px-6 relative z-10 text-center max-w-4xl">
+                <h1 class="text-5xl md:text-6xl font-bold mb-6 animate-fade-in-up">Our Legacy &amp; Vision</h1>
+                <p class="text-xl text-slate-300 animate-fade-in-up [animation-delay:0.1s]">A tradition of excellence
+                    spanning over two decades, evolving continually to shape the leaders of tomorrow.</p>
+            </div>
+        </header>
+        <!-- Mission &amp; Vision -->
+        <section class="py-24 relative">
+            <div class="container mx-auto px-6">
+                <div class="grid md:grid-cols-2 gap-12 lg:gap-24">
+                    <div class="reveal-up">
+                        <div
+                            class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center text-primary text-3xl mb-6">
+                            <i class="ri-rocket-line"></i>
+                        </div>
+                        <h2 class="text-3xl font-bold text-slate-900 mb-4">Our Mission</h2>
+                        <p class="text-lg text-slate-600 leading-relaxed text-justify-inter">
+                            To provide a transformative educational experience that cultivates intellectual curiosity,
+                            embraces diversity, and equips students with the skills and character needed to thrive in a
+                            rapidly changing world.
+                        </p>
+                    </div>
+                    <div class="reveal-up delay-[200ms]">
+                        <div
+                            class="w-16 h-16 bg-blue-400/10 rounded-2xl flex items-center justify-center text-blue-500 text-3xl mb-6">
+                            <i class="ri-eye-line"></i>
+                        </div>
+                        <h2 class="text-3xl font-bold text-slate-900 mb-4">Our Vision</h2>
+                        <p class="text-lg text-slate-600 leading-relaxed text-justify-inter">
+                            To be a globally recognized institution of excellence, where innovation meets tradition,
+                            inspiring generations to create positive impact and meaningful change in society.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Principal's Message -->
+        <section class="py-24 bg-white border-y border-slate-100">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col lg:flex-row items-center gap-16">
+                    <div class="lg:w-1/2 relative reveal-up">
+                        <div class="rounded-[2.5rem] overflow-hidden shadow-2xl bg-white border border-slate-100 reveal-up">
+                            <!-- Image Section with Gradient -->
+                            <div class="aspect-square relative bg-slate-50 overflow-hidden p-6">
+                                <img src="./assets/images/principal.png?v=1.1" alt="Mr. Amrit Kumar Timsina"
+                                    class="w-full h-full object-contain rounded-[2rem] relative z-10">
+                            </div>
+                            <!-- Beautiful Details Card -->
+                            <div class="p-10 flex flex-col items-center justify-center bg-white border-t border-slate-50">
+                                <h3 class="text-3xl font-bold text-slate-900 tracking-tight text-center">Mr. Amrit Kumar Timsina</h3>
+                                <div class="mt-4 inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-primary text-white rounded-full shadow-xl shadow-primary/20">
+                                    <i class="ri-award-line"></i>
+                                    <span class="text-xs font-bold uppercase tracking-[0.2em]">Principal &amp; Founder</span>
+                                </div>
+                                <div class="mt-8 flex justify-center">
+                                    <img src="./assets/logo.png?v=1.1" alt="Sagarmatha Logo" class="w-16 h-16 object-contain animate-pulse-soft">
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="absolute -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-primary/5 blur-[100px] rounded-full">
+                        </div>
+                    </div>
+                    <div class="lg:w-1/2 reveal-up delay-[200ms]">
+                        <i class="ri-double-quotes-l text-6xl text-primary/20 mb-6 block"></i>
+                        <h2 class="text-4xl font-bold text-slate-900 mb-6">A Message From the Principal</h2>
+                        <div class="space-y-6 text-lg text-slate-600 leading-relaxed">
+                            <p class="text-justify-inter">It is my distinct pleasure to welcome you to Shree Sagarmatha School. From
+                                our very foundation, we have been driven by a profound mission: to establish an academic
+                                sanctuary where students do not merely acquire knowledge, but actively discover and
+                                refine their ultimate potential.</p>
+
+                            <p class="text-justify-inter">Modern education demands a departure from traditional instruction; it
+                                necessitates the cultivation of critical analysis, strategic adaptability, and profound
+                                empathy. We have meticulously architected a curriculum and recruited a distinguished
+                                faculty specifically trained to champion this educational evolution.</p>
+
+                            <p class="text-justify-inter">The Shree Sagarmatha experience is defined by a rigorous pursuit of
+                                academic excellence, complemented by a vibrant engagement in the arts and a robust
+                                commitment to athletic development. We invite you to partner with us in this shared
+                                endeavor of sculpting the future of your child and the leaders of the next generation.
+                            </p>
+                        </div>
+                        <div class="mt-8">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Signature_of_John_Hancock.svg"
+                                alt="Signature" class="h-12 opacity-50">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Core Values -->
+        <section class="py-24 bg-slate-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center max-w-2xl mx-auto mb-16 reveal-up">
+                    <h2 class="text-sm font-bold text-primary uppercase tracking-widest mb-2">Our Foundation</h2>
+                    <h3 class="text-4xl font-bold text-slate-900">Core Values</h3>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="glass-panel p-8 text-center card-hover border-none bg-white reveal-up">
+                        <div
+                            class="w-16 h-16 mx-auto bg-slate-50 rounded-full flex items-center justify-center text-primary text-2xl mb-4">
+                            <i class="ri-lightbulb-flash-line"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">Innovation</h4>
+                        <p class="text-slate-600 text-sm">Embracing new ideas and creative problem-solving in all
+                            aspects of learning.</p>
+                    </div>
+                    <div class="glass-panel p-8 text-center card-hover border-none bg-white reveal-up delay-[100ms]">
+                        <div
+                            class="w-16 h-16 mx-auto bg-slate-50 rounded-full flex items-center justify-center text-primary text-2xl mb-4">
+                            <i class="ri-shield-user-line"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">Integrity</h4>
+                        <p class="text-slate-600 text-sm">Acting with honesty, transparency, and strong moral
+                            principles.</p>
+                    </div>
+                    <div class="glass-panel p-8 text-center card-hover border-none bg-white reveal-up delay-[200ms]">
+                        <div
+                            class="w-16 h-16 mx-auto bg-slate-50 rounded-full flex items-center justify-center text-primary text-2xl mb-4">
+                            <i class="ri-team-line"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">Inclusivity</h4>
+                        <p class="text-slate-600 text-sm">Fostering a welcoming community where diversity is celebrated.
+                        </p>
+                    </div>
+                    <div class="glass-panel p-8 text-center card-hover border-none bg-white reveal-up delay-[300ms]">
+                        <div
+                            class="w-16 h-16 mx-auto bg-slate-50 rounded-full flex items-center justify-center text-primary text-2xl mb-4">
+                            <i class="ri-medal-line"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">Excellence</h4>
+                        <p class="text-slate-600 text-sm">Striving for the highest quality in academics, arts, and
+                            character.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer placeholder (Same as index.html) -->
+    <footer class="bg-slate-950 text-slate-300 pt-10 pb-10 border-t border-slate-800 text-center">
+        <p class="text-sm mb-2">&copy; 2026 Shree Sagarmatha School. All rights reserved.</p>
+        <p class="text-xs text-slate-500">Developed by <a href="https://www.consicalabs.com/" target="_blank"
+                rel="noopener noreferrer" class="text-primary hover:text-blue-400 font-medium transition-colors">Consica
+                Labs</a></p>
+    </footer>
+    <script src="./scripts/app.js"></script>
+    <script src="./scripts/animations.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Calendar | Shree Sagarmatha School</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&family=Satoshi:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="./styles/output.css">
+    <link rel="stylesheet" href="./styles/animations.css">
+</head>
+<body class="bg-slate-50 text-slate-900 font-body antialiased overflow-x-hidden selection:bg-primary selection:text-white">
+    <nav class="glass-navbar py-4 px-6 md:px-12 flex justify-between items-center transition-all duration-300" id="navbar">
+        <div class="flex items-center gap-3 z-50">
+            <img id="nav-logo" src="./assets/logo.png" alt="Shree Sagarmatha School Logo" class="w-10 h-10 object-contain cursor-help">
+            <span class="font-heading font-bold text-xl tracking-tight hidden sm:block">Shree Sagarmatha School</span>
+        </div>
+        <div class="hidden lg:flex items-center gap-8 font-medium text-sm text-slate-600">
+            <a href="index.html" class="hover:text-primary transition-colors">Home</a>
+            <a href="about.html" class="hover:text-primary transition-colors">About</a>
+            <a href="academics.html" class="hover:text-primary transition-colors">Academics</a>
+            <a href="admissions.html" class="hover:text-primary transition-colors">Admissions</a>
+            <a href="infrastructure.html" class="hover:text-primary transition-colors">School</a>
+            <a href="gallery.html" class="hover:text-primary transition-colors">Gallery</a>
+        </div>
+        <div class="hidden lg:flex items-center gap-4">
+            <a href="calendar.html" class="btn-secondary text-sm py-2 px-5 bg-slate-900 text-white border-none">Calendar</a>
+            <a href="notices.html" class="text-sm font-medium hover:text-primary transition-colors">Notices</a>
+        </div>
+        <button type="button" class="lg:hidden text-2xl z-50 p-2" id="mobile-menu-btn" aria-label="Toggle Menu"><i class="ri-menu-line"></i></button>
+    </nav>
+    <main class="pt-32 pb-24">
+        <div class="container mx-auto px-6">
+            <header class="text-center mb-16 reveal-up">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-bold uppercase tracking-widest mb-4">
+                    <i class="ri-calendar-event-line"></i> Academic Session 2026/27
+                </div>
+                <h1 class="text-5xl md:text-6xl font-bold mb-6">Academic Calendar</h1>
+                <p class="text-xl text-slate-600 max-w-2xl mx-auto">Plan ahead with our comprehensive schedule of academic terms, holidays, and school events.</p>
+                <div class="mt-8 flex justify-center gap-4">
+                    <button type="button" class="btn-primary flex items-center gap-2"><i class="ri-download-2-line"></i> Download PDF</button>
+                </div>
+            </header>
+            <div id="dynamic-calendar-container" class="space-y-16">
+                <!-- Months and Events will be injected here -->
+                <div class="flex flex-col items-center justify-center py-20 text-slate-300">
+                    <i class="ri-calendar-line text-6xl mb-4"></i>
+                    <p class="italic text-lg text-center">No upcoming events scheduled at this time.<br><span class="text-sm">Please check back later for updates.</span></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="./scripts/app.js"></script>
+    <script src="./scripts/animations.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('dynamic-calendar-container');
+            const events = JSON.parse(localStorage.getItem('schoolEvents') || '[]');
+            
+            if (events.length > 0) {
+                // Sort events by date
+                events.sort((a, b) => new Date(a.date) - new Date(b.date));
+
+                // Group by month
+                const months = {};
+                events.forEach(event => {
+                    const date = new Date(event.date);
+                    const monthYear = date.toLocaleString('en-US', { month: 'long', year: 'numeric' });
+                    if (!months[monthYear]) months[monthYear] = [];
+                    months[monthYear].push(event);
+                });
+
+                let html = '';
+                for (const [month, monthEvents] of Object.entries(months)) {
+                    html += `
+                        <div class="reveal-up">
+                            <h2 class="text-3xl font-bold text-slate-900 mb-8 flex items-center gap-4">
+                                ${month}
+                                <span class="h-px flex-grow bg-slate-200"></span>
+                            </h2>
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                                ${monthEvents.map(event => {
+                                    const dateObj = new Date(event.date);
+                                    const day = dateObj.getDate();
+                                    const weekday = dateObj.toLocaleString('en-US', { weekday: 'short' });
+                                    
+                                    let typeColor = 'bg-primary/10 text-primary';
+                                    if (event.type === 'Holiday') typeColor = 'bg-red-100 text-red-600';
+                                    if (event.type === 'Exam') typeColor = 'bg-amber-100 text-amber-600';
+                                    if (event.type === 'Extra') typeColor = 'bg-emerald-100 text-emerald-600';
+
+                                    return `
+                                        <div class="glass-panel p-8 hover:border-primary/30 transition-all group relative overflow-hidden">
+                                            <div class="flex gap-6">
+                                                <div class="w-16 h-16 shrink-0 rounded-2xl bg-slate-900 text-white flex flex-col items-center justify-center font-bold shadow-lg group-hover:bg-primary transition-colors">
+                                                    <span class="text-xs uppercase leading-none opacity-70">${weekday}</span>
+                                                    <span class="text-2xl">${day}</span>
+                                                </div>
+                                                <div class="flex-grow pt-1">
+                                                    <span class="px-2 py-0.5 ${typeColor} text-[10px] font-bold rounded uppercase tracking-wider mb-2 inline-block">${event.type}</span>
+                                                    <h4 class="font-bold text-xl text-slate-800 group-hover:text-primary transition-colors mb-2">${event.title}</h4>
+                                                    <p class="text-sm text-slate-500 leading-relaxed">${event.desc || ''}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    `;
+                }
+                container.innerHTML = html;
+            }
+        });
+    </script>
+    <footer class="bg-slate-950 text-slate-300 pt-10 pb-10 border-t border-slate-800 text-center">
+        <p class="text-sm mb-2">&copy; 2026 Shree Sagarmatha School. All rights reserved.</p>
+        <p class="text-xs text-slate-500">Developed by <a href="https://www.consicalabs.com/" target="_blank" rel="noopener noreferrer" class="text-primary hover:text-blue-400 font-medium transition-colors">Consica Labs</a></p>
+    </footer>
+    <div id="logo-overlay" class="fixed inset-0 z-[100] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-700 ease-in-out">
+        <div class="absolute inset-0 bg-slate-950/20 backdrop-blur-2xl"></div>
+        <img id="logo-overlay-img" src="./assets/logo.png" alt="Shree Sagarmatha Logo Large" class="relative z-10 w-64 md:w-96 h-auto drop-shadow-2xl transition-all duration-700 ease-out scale-50 opacity-0">
+    </div>
+    <script src="./scripts/app.js"></script>
+    <script src="./scripts/animations.js"></script>
+</body>
+</html>

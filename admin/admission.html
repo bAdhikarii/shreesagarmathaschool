@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admission Inquiries | Admin Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&family=Satoshi:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/output.css">
+    <link rel="stylesheet" href="../styles/animations.css">
+    <script>
+        if (sessionStorage.getItem('isAdmin') !== 'true') {
+            window.location.href = 'index.html';
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-body antialiased selection:bg-primary selection:text-white">
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-slate-900 text-slate-400 p-6 flex flex-col hidden lg:flex sticky top-0 h-screen">
+            <div class="flex items-center gap-3 text-white mb-10">
+                <img src="../assets/logo.png" alt="Logo" class="w-8 h-8 object-contain">
+                <span class="font-heading font-bold text-lg">Admin Panel</span>
+            </div>
+            <nav class="space-y-2 flex-grow">
+                <a href="panel.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 hover:text-white transition-all">
+                    <i class="ri-dashboard-line"></i> Dashboard
+                </a>
+                <a href="admission.html" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary text-white font-medium transition-all">
+                    <i class="ri-user-follow-line"></i> Admissions
+                </a>
+                <a href="notices.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 hover:text-white transition-all">
+                    <i class="ri-notification-3-line"></i> Manage Notices
+                </a>
+                <a href="calendar.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 hover:text-white transition-all">
+                    <i class="ri-calendar-event-line"></i> School Calendar
+                </a>
+                <a href="gallery.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 hover:text-white transition-all">
+                    <i class="ri-image-add-line"></i> Gallery
+                </a>
+                <a href="messages.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 hover:text-white transition-all">
+                    <i class="ri-mail-line"></i> Messages
+                </a>
+                <a href="security.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 hover:text-white transition-all">
+                    <i class="ri-shield-keyhole-line"></i> System Security
+                </a>
+            </nav>
+            <div class="pt-6 border-t border-white/10">
+                <button type="button" onclick="logout()" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-red-500/10 hover:text-red-400 transition-all w-full text-left">
+                    <i class="ri-logout-box-line"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-grow p-6 lg:p-10">
+            <header class="flex justify-between items-center mb-10">
+                <div>
+                    <h1 class="text-3xl font-bold text-slate-900">Admission Applications</h1>
+                    <p class="text-slate-500">Manage and track student inquiries for the upcoming academic year.</p>
+                </div>
+                <div class="flex gap-3">
+                    <button type="button" onclick="exportApplications()" class="flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 rounded-lg text-sm font-medium hover:bg-slate-50 transition-all">
+                        <i class="ri-download-2-line"></i> Export CSV
+                    </button>
+                </div>
+            </header>
+
+            <!-- Applications Table -->
+            <div class="glass-panel bg-white border-slate-200 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-100">
+                                <th class="px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-wider">Student Details</th>
+                                <th class="px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-wider">Parent / Contact</th>
+                                <th class="px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-wider">Grade</th>
+                                <th class="px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-wider">Date</th>
+                                <th class="px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-wider">Time</th>
+                                <th class="px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-wider text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="applications-table-body" class="divide-y divide-slate-100">
+                            <!-- Data injected here -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="empty-state" class="hidden flex flex-col items-center justify-center py-20 text-slate-300">
+                    <i class="ri-user-search-line text-6xl mb-4"></i>
+                    <p class="italic text-lg">No admission inquiries received yet.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Details Modal (Hidden by default) -->
+    <div id="details-modal" class="fixed inset-0 z-[200] flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300">
+        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onclick="closeModal()"></div>
+        <div class="relative bg-white w-full max-w-lg rounded-3xl shadow-2xl p-8 transform scale-95 transition-all duration-300">
+            <button type="button" onclick="closeModal()" class="absolute top-6 right-6 text-slate-400 hover:text-slate-600 transition-colors" aria-label="Close Modal">
+                <i class="ri-close-line text-2xl"></i>
+            </button>
+            <h3 class="text-2xl font-bold mb-6">Application Details</h3>
+            <div id="modal-content" class="space-y-4">
+                <!-- Modal content injected here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function renderApplications() {
+            const tbody = document.getElementById('applications-table-body');
+            const emptyState = document.getElementById('empty-state');
+            const apps = JSON.parse(localStorage.getItem('studentApplications') || '[]');
+
+            if (apps.length === 0) {
+                tbody.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            tbody.innerHTML = apps.map((app, index) => {
+                const dateParts = app.date.split(', ');
+                const submissionDate = dateParts[0] || 'N/A';
+                const submissionTime = dateParts[1] || 'N/A';
+                
+                return `
+                    <tr class="hover:bg-slate-50 transition-colors">
+                        <td class="px-6 py-4">
+                            <p class="font-bold text-slate-900">${app.studentName}</p>
+                            <p class="text-xs text-slate-500">${app.email}</p>
+                        </td>
+                        <td class="px-6 py-4">
+                            <p class="text-sm font-medium text-slate-700">${app.parentName}</p>
+                            <p class="text-xs text-slate-500">${app.phone}</p>
+                        </td>
+                        <td class="px-6 py-4">
+                            <span class="px-2 py-1 bg-primary/10 text-primary text-xs font-bold rounded-full">${app.grade}</span>
+                        </td>
+                        <td class="px-6 py-4 text-sm text-slate-500 font-medium">
+                            ${submissionDate}
+                        </td>
+                        <td class="px-6 py-4 text-sm text-slate-400">
+                            ${submissionTime}
+                        </td>
+                        <td class="px-6 py-4 text-right">
+                            <button type="button" onclick="viewDetails(${index})" class="text-primary hover:text-blue-700 font-bold text-sm">View Details</button>
+                            <button type="button" onclick="deleteApp(${index})" class="ml-4 text-red-500 hover:text-red-700 transition-colors" aria-label="Delete Inquiry"><i class="ri-delete-bin-line"></i></button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function viewDetails(index) {
+            const apps = JSON.parse(localStorage.getItem('studentApplications') || '[]');
+            const app = apps[index];
+            const modal = document.getElementById('details-modal');
+            const content = document.getElementById('modal-content');
+
+            content.innerHTML = `
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <p class="text-xs font-bold text-slate-400 uppercase">Student</p>
+                        <p class="font-medium">${app.studentName}</p>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-slate-400 uppercase">Applying for</p>
+                        <p class="font-medium">${app.grade}</p>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-slate-400 uppercase">Parent</p>
+                        <p class="font-medium">${app.parentName}</p>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-slate-400 uppercase">Phone</p>
+                        <p class="font-medium">${app.phone}</p>
+                    </div>
+                </div>
+                <div class="pt-4">
+                    <p class="text-xs font-bold text-slate-400 uppercase">Email</p>
+                    <p class="font-medium">${app.email}</p>
+                </div>
+                <div class="pt-4">
+                    <p class="text-xs font-bold text-slate-400 uppercase">Message</p>
+                    <p class="text-sm text-slate-600 bg-slate-50 p-4 rounded-xl mt-2 italic">${app.message || 'No message provided.'}</p>
+                </div>
+                <div class="pt-6 border-t">
+                    <p class="text-xs text-slate-400 italic">Submitted on: ${app.date}</p>
+                </div>
+            `;
+
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modal.querySelector('.relative').classList.remove('scale-95');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('details-modal');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modal.querySelector('.relative').classList.add('scale-95');
+        }
+
+        function deleteApp(index) {
+            if (confirm('Delete this inquiry?')) {
+                const apps = JSON.parse(localStorage.getItem('studentApplications') || '[]');
+                apps.splice(index, 1);
+                localStorage.setItem('studentApplications', JSON.stringify(apps));
+                renderApplications();
+            }
+        }
+
+        function logout() {
+            sessionStorage.removeItem('isAdmin');
+            window.location.href = 'index.html';
+        }
+
+        function exportApplications() {
+            const apps = JSON.parse(localStorage.getItem('studentApplications') || '[]');
+            if (apps.length === 0) return alert('No data to export.');
+            
+            let csv = 'Student,Parent,Email,Phone,Grade,Submission Date,Submission Time,Message\n';
+            apps.forEach(app => {
+                const dateParts = app.date.split(', ');
+                const submissionDate = dateParts[0] || 'N/A';
+                const submissionTime = dateParts[1] || 'N/A';
+                
+                csv += `"${app.studentName}","${app.parentName}","${app.email}","${app.phone}","${app.grade}","${submissionDate}","${submissionTime}","${(app.message || '').replace(/"/g, '""')}"\n`;
+            });
+            
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.setAttribute('hidden', '');
+            a.setAttribute('href', url);
+            a.setAttribute('download', 'school_applications.csv');
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        document.addEventListener('DOMContentLoaded', renderApplications);
+    </script>
+</body>
+</html>

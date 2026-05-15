@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0959C8;
+  --font-heading: "Poppins", "Satoshi", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-body bg-slate-50 text-slate-900 antialiased selection:bg-primary selection:text-white;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] rounded-2xl;
+  }
+  
+  .glass-navbar {
+    @apply fixed top-0 w-full z-50 bg-white/70 backdrop-blur-xl border-b border-white/20 shadow-sm transition-all duration-300;
+  }
+  
+  .glass-navbar.scrolled {
+    @apply bg-white/90 shadow-md py-2;
+  }
+  
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-full bg-primary text-white font-medium transition-all duration-300 hover:shadow-lg hover:-translate-y-1 hover:bg-blue-700 active:translate-y-0 active:scale-95;
+  }
+  
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-full bg-white text-slate-800 font-medium border border-slate-200 transition-all duration-300 hover:shadow-md hover:-translate-y-1 hover:border-slate-300 active:translate-y-0 active:scale-95;
+  }
+  
+  .magnetic-btn {
+    @apply relative overflow-hidden transition-transform duration-300 ease-out;
+  }
+  
+  .card-hover {
+    @apply transition-all duration-500 hover:shadow-xl hover:-translate-y-2 hover:border-primary/20;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-justify-inter {
+    display: block !important;
+    width: 100% !important;
+    text-align: justify !important;
+    text-justify: inter-word !important;
+    hyphens: none !important;
+    word-break: keep-all !important;
+  }
+}
